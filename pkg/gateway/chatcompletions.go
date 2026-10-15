@@ -1478,6 +1478,7 @@ func (h *chatCompletionsHandler) ServeHTTP(w http.ResponseWriter, request *http.
 			return h.lifecycle == nil || !h.lifecycle.IsDynamic(deployment) || h.lifecycle.Ready(request.Context(), deployment)
 		},
 		Eligibility:      eligibility,
+		Load:             h.targets,
 		Picker:           h.picker,
 		SelectionKey:     selectionKey,
 		ProviderPriority: providerPriority,
